@@ -55,6 +55,21 @@
             <ownedFunctionalChainInvolvements xsi:type="org.polarsys.capella.core.data.fa:FunctionalChainInvolvementFunction"
                 id="d7d457e2-57e4-4e04-b0a1-4b6950688ffa" involved="#d0af8dba-4828-4cfa-9558-6c72171fd462"/>
           </ownedFunctionalChains>
+          <ownedFunctionalChains xsi:type="org.polarsys.capella.core.data.oa:OperationalProcess"
+              id="718e66ab-1721-44fa-b215-660437bc9106" name="OperationalProcess 2">
+            <ownedFunctionalChainInvolvements xsi:type="org.polarsys.capella.core.data.fa:FunctionalChainInvolvementLink"
+                id="0ac5148f-2b6a-457e-bbe9-e91a9bfd2928" involved="#ccda827c-a737-47ed-858e-e02483970e38"
+                source="#d07a872d-0d13-4a8f-bd41-0c3140cd4db7" target="#4fff9e25-6d1c-43b4-8f7b-d8b2d21e636d"/>
+            <ownedFunctionalChainInvolvements xsi:type="org.polarsys.capella.core.data.fa:FunctionalChainInvolvementFunction"
+                id="4fff9e25-6d1c-43b4-8f7b-d8b2d21e636d" involved="#10f725dc-9b43-4760-9f5c-3439ff1ee412"/>
+            <ownedFunctionalChainInvolvements xsi:type="org.polarsys.capella.core.data.fa:FunctionalChainInvolvementFunction"
+                id="d07a872d-0d13-4a8f-bd41-0c3140cd4db7" involved="#5c022c0b-3617-4686-8d90-4e9b88252bdc"/>
+            <ownedFunctionalChainInvolvements xsi:type="org.polarsys.capella.core.data.fa:FunctionalChainInvolvementLink"
+                id="eb6c17f8-1817-4e7f-893f-c16f00bbf217" involved="#f1b397ec-08b1-4cf2-a291-96b0a96e3a5a"
+                source="#4fff9e25-6d1c-43b4-8f7b-d8b2d21e636d" target="#3354fe6d-6c33-4a7a-9326-9b524438c452"/>
+            <ownedFunctionalChainInvolvements xsi:type="org.polarsys.capella.core.data.fa:FunctionalChainInvolvementFunction"
+                id="3354fe6d-6c33-4a7a-9326-9b524438c452" involved="#d0af8dba-4828-4cfa-9558-6c72171fd462"/>
+          </ownedFunctionalChains>
           <ownedFunctions xsi:type="org.polarsys.capella.core.data.oa:OperationalActivity"
               id="5c022c0b-3617-4686-8d90-4e9b88252bdc" name="Retrieve toy from storage"/>
           <ownedFunctions xsi:type="org.polarsys.capella.core.data.oa:OperationalActivity"
@@ -80,7 +95,8 @@
       <ownedAbstractCapabilityPkg xsi:type="org.polarsys.capella.core.data.oa:OperationalCapabilityPkg"
           id="6c32aca0-c763-4c0a-81ee-616ce5d38548" name="Operational Capabilities">
         <ownedOperationalCapabilities xsi:type="org.polarsys.capella.core.data.oa:OperationalCapability"
-            id="888cabff-4ca0-4407-a196-642bc3438efb" name="Entertain Child and Parent">
+            id="888cabff-4ca0-4407-a196-642bc3438efb" name="Entertain Child and Parent"
+            summary=" Amuse a 4-year-old child safely creating an opportunity for parent and child to play together in a way that delights them both">
           <ownedScenarios xsi:type="org.polarsys.capella.core.data.interaction:Scenario"
               id="00b2309d-86bc-4797-b8f6-36afc5383b14" name=" [OES] Child Plays with Toy"
               kind="INTERACTION">
@@ -323,13 +339,204 @@
           id="959adff5-3c4b-4df2-9f3a-eeab313c7784" name="System Functions">
         <ownedSystemFunctions xsi:type="org.polarsys.capella.core.data.ctx:SystemFunction"
             id="3707f6d5-80d7-435c-8cb8-42536f54cd55" name="Root System Function">
+          <ownedFunctions xsi:type="org.polarsys.capella.core.data.ctx:SystemFunction"
+              id="609be4e0-8b8c-4449-af57-1d38df0c9b12" name="Retrieve toy from storage">
+            <outputs xsi:type="org.polarsys.capella.core.data.fa:FunctionOutputPort"
+                id="9499a51c-a04f-4fe7-9975-1e98028527b9" name="outToy moved to play area"/>
+            <outputs xsi:type="org.polarsys.capella.core.data.fa:FunctionOutputPort"
+                id="b530859a-35a3-4bed-8550-1e3e3a09fb01" name="outToy transferred to parent "/>
+            <outputs xsi:type="org.polarsys.capella.core.data.fa:FunctionOutputPort"
+                id="cf7176f1-f727-47be-bc91-7bfc4575eb8f" name="FOP 3"/>
+            <ownedFunctionRealizations xsi:type="org.polarsys.capella.core.data.fa:FunctionRealization"
+                id="8c0c4113-e576-4f1b-8e36-d8cac6eef262" targetElement="#5c022c0b-3617-4686-8d90-4e9b88252bdc"
+                sourceElement="#609be4e0-8b8c-4449-af57-1d38df0c9b12"/>
+          </ownedFunctions>
+          <ownedFunctions xsi:type="org.polarsys.capella.core.data.ctx:SystemFunction"
+              id="54e3943d-323f-40f3-a5f0-d7eaeb2e3575" name="Return toy to storage">
+            <inputs xsi:type="org.polarsys.capella.core.data.fa:FunctionInputPort"
+                id="37261464-604f-42b2-ba1c-601c82777659" name="inToy abandoned in play area"/>
+            <ownedFunctionRealizations xsi:type="org.polarsys.capella.core.data.fa:FunctionRealization"
+                id="a4c1eea2-3a83-4621-9dde-0d706190da17" targetElement="#43a5903e-4206-4b73-990b-0077f517562d"
+                sourceElement="#54e3943d-323f-40f3-a5f0-d7eaeb2e3575"/>
+          </ownedFunctions>
+          <ownedFunctions xsi:type="org.polarsys.capella.core.data.ctx:SystemFunction"
+              id="cf8f37fb-8806-467c-b005-cb17439ba6bc" name="Demonstrate novel use of toy">
+            <inputs xsi:type="org.polarsys.capella.core.data.fa:FunctionInputPort"
+                id="45cc2fa8-c649-409d-8106-6cf012101e11" name="inToy transferred to parent "/>
+            <outputs xsi:type="org.polarsys.capella.core.data.fa:FunctionOutputPort"
+                id="ca82512e-b6d9-42a1-ac8b-b2228c83f6e9" name="outToy transferred to child"/>
+            <ownedFunctionRealizations xsi:type="org.polarsys.capella.core.data.fa:FunctionRealization"
+                id="68a47678-9faa-41a0-b42e-6d0911b4092f" targetElement="#10f725dc-9b43-4760-9f5c-3439ff1ee412"
+                sourceElement="#cf8f37fb-8806-467c-b005-cb17439ba6bc"/>
+          </ownedFunctions>
+          <ownedFunctions xsi:type="org.polarsys.capella.core.data.ctx:SystemFunction"
+              id="71a27166-b3c7-45d4-a6a0-756d576e4dc1" name="Apply energy to toy">
+            <inputs xsi:type="org.polarsys.capella.core.data.fa:FunctionInputPort"
+                id="93b7deea-e47e-44db-a409-55b8df58ce6f" name="FIP 1"/>
+            <outputs xsi:type="org.polarsys.capella.core.data.fa:FunctionOutputPort"
+                id="b5f6d576-59cc-4b4c-b601-47cc5f8f1b03" name="FOP 1"/>
+          </ownedFunctions>
+          <ownedFunctions xsi:type="org.polarsys.capella.core.data.ctx:SystemFunction"
+              id="ec3801f5-2708-4a65-b592-0e14568259bc" name="Stop applying energy to toy ">
+            <inputs xsi:type="org.polarsys.capella.core.data.fa:FunctionInputPort"
+                id="e51f0d4c-29f9-4df1-913a-d674a1b811ff" name="FIP 1"/>
+            <outputs xsi:type="org.polarsys.capella.core.data.fa:FunctionOutputPort"
+                id="302c2dc6-dd08-4e8d-a066-c136967fcbe4" name="FOP 1"/>
+          </ownedFunctions>
+          <ownedFunctions xsi:type="org.polarsys.capella.core.data.ctx:SystemFunction"
+              id="69813218-628e-4ec0-aa27-df902ed946d9" name="Store energy">
+            <inputs xsi:type="org.polarsys.capella.core.data.fa:FunctionInputPort"
+                id="5fe65f15-6840-4150-b9ff-e31ec148c54a" name="FIP 1"/>
+            <outputs xsi:type="org.polarsys.capella.core.data.fa:FunctionOutputPort"
+                id="0bf125c4-b7c7-4def-82e4-890d7095ff1f" name="FOP 1"/>
+          </ownedFunctions>
+          <ownedFunctions xsi:type="org.polarsys.capella.core.data.ctx:SystemFunction"
+              id="3eb18ea4-98fa-41a4-b18b-61ad9efc01ee" name="Detect energy limit">
+            <inputs xsi:type="org.polarsys.capella.core.data.fa:FunctionInputPort"
+                id="5809a94c-bd60-4942-aeff-ff2fdd7ed363" name="FIP 1"/>
+            <outputs xsi:type="org.polarsys.capella.core.data.fa:FunctionOutputPort"
+                id="5cda9960-8282-4d60-85af-5e20b73d941b" name="FOP 1"/>
+          </ownedFunctions>
+          <ownedFunctions xsi:type="org.polarsys.capella.core.data.ctx:SystemFunction"
+              id="e543debd-e896-4930-9249-13760fa3764c" name=" Arm system">
+            <inputs xsi:type="org.polarsys.capella.core.data.fa:FunctionInputPort"
+                id="f50c91f8-043c-4bfb-9b0f-41509a57a23a" name="FIP 1"/>
+            <outputs xsi:type="org.polarsys.capella.core.data.fa:FunctionOutputPort"
+                id="15d7ab40-b2b4-4cbb-9ca3-e32e43fc539f" name="FOP 1"/>
+          </ownedFunctions>
+          <ownedFunctions xsi:type="org.polarsys.capella.core.data.ctx:SystemFunction"
+              id="2a7070b7-1dcb-450d-950a-1522adf34745" name="Load projectile">
+            <inputs xsi:type="org.polarsys.capella.core.data.fa:FunctionInputPort"
+                id="baa0c825-0d88-4793-8cbd-1a770c5d7481" name="FIP 1"/>
+            <outputs xsi:type="org.polarsys.capella.core.data.fa:FunctionOutputPort"
+                id="77a344b2-6e29-43c9-8505-1d10fc49ba37" name="FOP 1"/>
+            <outputs xsi:type="org.polarsys.capella.core.data.fa:FunctionOutputPort"
+                id="02fa3e58-ee83-4d3b-bead-d014a938e2d2" name="FOP 2"/>
+            <outputs xsi:type="org.polarsys.capella.core.data.fa:FunctionOutputPort"
+                id="b71c0dc2-69a6-4fb9-a2b2-2c11b1217176" name="FOP 3"/>
+          </ownedFunctions>
+          <ownedFunctions xsi:type="org.polarsys.capella.core.data.ctx:SystemFunction"
+              id="b47c8913-7749-4d8e-8742-7fff0ce2b55c" name="Rest in toy">
+            <inputs xsi:type="org.polarsys.capella.core.data.fa:FunctionInputPort"
+                id="a813e200-71f5-4992-9fcd-fab8a72fffb0" name="FIP 1"/>
+          </ownedFunctions>
+          <ownedFunctions xsi:type="org.polarsys.capella.core.data.ctx:SystemFunction"
+              id="14629fee-609d-43a1-84b8-f985cb4c499d" name="Issue release command">
+            <inputs xsi:type="org.polarsys.capella.core.data.fa:FunctionInputPort"
+                id="e3d19509-900c-413b-bd41-9b052a9c77c1" name="FIP 1"/>
+            <outputs xsi:type="org.polarsys.capella.core.data.fa:FunctionOutputPort"
+                id="284ba837-4f95-46c0-96bf-c833f4637bd0" name="FOP 1"/>
+          </ownedFunctions>
+          <ownedFunctions xsi:type="org.polarsys.capella.core.data.ctx:SystemFunction"
+              id="73da7d88-c255-4e57-bf73-e830c0c90dce" name="Detect release command from child">
+            <inputs xsi:type="org.polarsys.capella.core.data.fa:FunctionInputPort"
+                id="71347849-c684-4ae9-903c-af657a47390c" name="FIP 1"/>
+            <outputs xsi:type="org.polarsys.capella.core.data.fa:FunctionOutputPort"
+                id="b235929a-a981-4d7f-8e14-8283fe23cb64" name="FOP 1"/>
+          </ownedFunctions>
+          <ownedFunctions xsi:type="org.polarsys.capella.core.data.ctx:SystemFunction"
+              id="2243f793-8d01-4e84-8b58-244d23f40096" name="Transfer energy to projectile">
+            <inputs xsi:type="org.polarsys.capella.core.data.fa:FunctionInputPort"
+                id="43848876-a14c-4aab-a4dc-c4fe4006faf9" name="FIP 2"/>
+            <outputs xsi:type="org.polarsys.capella.core.data.fa:FunctionOutputPort"
+                id="1614aea0-52a2-48a5-8955-cd00d1da4ed8" name="FOP 1"/>
+          </ownedFunctions>
+          <ownedFunctions xsi:type="org.polarsys.capella.core.data.ctx:SystemFunction"
+              id="ef2ac7e2-6682-44b1-95b2-d0e15990f106" name="Launch projectile">
+            <inputs xsi:type="org.polarsys.capella.core.data.fa:FunctionInputPort"
+                id="25082f30-b6ab-4075-9131-c47ab569a836" name="FIP 1"/>
+            <outputs xsi:type="org.polarsys.capella.core.data.fa:FunctionOutputPort"
+                id="f9501b39-cf4c-4372-b5bf-4615397f9e66" name="FOP 1"/>
+          </ownedFunctions>
+          <ownedFunctions xsi:type="org.polarsys.capella.core.data.ctx:SystemFunction"
+              id="2c89572c-29ff-4be2-b0d9-51eb054135e0" name="Fly and land">
+            <inputs xsi:type="org.polarsys.capella.core.data.fa:FunctionInputPort"
+                id="dc82c8de-3a2a-432e-8bcd-40f0f7810bd6" name="FIP 1"/>
+          </ownedFunctions>
+          <ownedFunctions xsi:type="org.polarsys.capella.core.data.ctx:SystemFunction"
+              id="a7b94e76-ddf2-444e-9473-96a742732dd8" name="Load projectile">
+            <inputs xsi:type="org.polarsys.capella.core.data.fa:FunctionInputPort"
+                id="294ba780-e876-4f15-9aaa-4885862fbd05" name="FIP 1"/>
+          </ownedFunctions>
+          <ownedFunctions xsi:type="org.polarsys.capella.core.data.ctx:SystemFunction"
+              id="74dc6c36-926b-4037-bddb-733601b1cde1" name="Position catapult beside toy train track"/>
+          <ownedFunctions xsi:type="org.polarsys.capella.core.data.ctx:SystemFunction"
+              id="0b4f1113-9dbd-4d29-a689-c4d828f56f67" name="Start toy train"/>
+          <ownedFunctions xsi:type="org.polarsys.capella.core.data.ctx:SystemFunction"
+              id="ea857f88-84a5-46f5-93a5-1ba34fd05f99" name="Detect release command from toy train"/>
+          <ownedFunctions xsi:type="org.polarsys.capella.core.data.ctx:SystemFunction"
+              id="c01472a5-13b3-4292-a3d0-1850bd1c17e1" name="Travel around track"/>
+          <ownedFunctions xsi:type="org.polarsys.capella.core.data.ctx:SystemFunction"
+              id="9f9246b4-8767-42af-9503-57defb71938c" name=" Issue release command"/>
           <ownedFunctionRealizations xsi:type="org.polarsys.capella.core.data.fa:FunctionRealization"
               id="8df83fdb-aaa5-49bc-b5a0-ff9e08fbfc41" targetElement="#da058c01-393f-4c36-aa5a-82948438bdea"
               sourceElement="#3707f6d5-80d7-435c-8cb8-42536f54cd55"/>
+          <ownedFunctionalExchanges xsi:type="org.polarsys.capella.core.data.fa:FunctionalExchange"
+              id="c5e31bfb-0530-4d10-b76f-03c8e2bf4eb4" name="Toy transferred to parent "
+              target="#45cc2fa8-c649-409d-8106-6cf012101e11" source="#b530859a-35a3-4bed-8550-1e3e3a09fb01">
+            <ownedFunctionalExchangeRealizations xsi:type="org.polarsys.capella.core.data.fa:FunctionalExchangeRealization"
+                id="f3cb24b4-f8d3-4e0d-a92f-c14f6f5d0d17" targetElement="#ccda827c-a737-47ed-858e-e02483970e38"
+                sourceElement="#c5e31bfb-0530-4d10-b76f-03c8e2bf4eb4"/>
+          </ownedFunctionalExchanges>
+          <ownedFunctionalExchanges xsi:type="org.polarsys.capella.core.data.fa:FunctionalExchange"
+              id="45ff54ce-c5e9-4400-acdf-bc2d1ae7d2b1" name=" Toy catapult in play area"
+              target="#93b7deea-e47e-44db-a409-55b8df58ce6f" source="#cf7176f1-f727-47be-bc91-7bfc4575eb8f"/>
+          <ownedFunctionalExchanges xsi:type="org.polarsys.capella.core.data.fa:FunctionalExchange"
+              id="94997b06-f157-403d-a6d5-3d99e4211543" name="FunctionalExchange 3"
+              target="#5fe65f15-6840-4150-b9ff-e31ec148c54a" source="#b5f6d576-59cc-4b4c-b601-47cc5f8f1b03"/>
+          <ownedFunctionalExchanges xsi:type="org.polarsys.capella.core.data.fa:FunctionalExchange"
+              id="9a392181-6c2c-4f0b-8328-ebcb4c92ae6e" name="Stored energy level"
+              target="#5809a94c-bd60-4942-aeff-ff2fdd7ed363" source="#0bf125c4-b7c7-4def-82e4-890d7095ff1f"/>
+          <ownedFunctionalExchanges xsi:type="org.polarsys.capella.core.data.fa:FunctionalExchange"
+              id="cb72de3d-aa25-4d2e-a067-6853ec402e0e" name="Energy limit reached"
+              target="#f50c91f8-043c-4bfb-9b0f-41509a57a23a" source="#5cda9960-8282-4d60-85af-5e20b73d941b"/>
+          <ownedFunctionalExchanges xsi:type="org.polarsys.capella.core.data.fa:FunctionalExchange"
+              id="553816ba-06dd-4db3-a9c9-4eedc55f7eab" name="System armed" target="#e51f0d4c-29f9-4df1-913a-d674a1b811ff"
+              source="#15d7ab40-b2b4-4cbb-9ca3-e32e43fc539f"/>
+          <ownedFunctionalExchanges xsi:type="org.polarsys.capella.core.data.fa:FunctionalExchange"
+              id="5f749f2e-689e-4b56-b96f-bc395e18d812" name="System armed but unloaded"
+              target="#baa0c825-0d88-4793-8cbd-1a770c5d7481" source="#302c2dc6-dd08-4e8d-a066-c136967fcbe4"/>
+          <ownedFunctionalExchanges xsi:type="org.polarsys.capella.core.data.fa:FunctionalExchange"
+              id="20bf8b79-a8a3-4e42-b9e3-a7b41b6fbaf9" name="System armed and loaded"
+              target="#e3d19509-900c-413b-bd41-9b052a9c77c1" source="#77a344b2-6e29-43c9-8505-1d10fc49ba37"/>
+          <ownedFunctionalExchanges xsi:type="org.polarsys.capella.core.data.fa:FunctionalExchange"
+              id="6d963405-f67e-448a-b99e-f235c1a730d9" name="Projectile in system"
+              target="#a813e200-71f5-4992-9fcd-fab8a72fffb0" source="#02fa3e58-ee83-4d3b-bead-d014a938e2d2"/>
+          <ownedFunctionalExchanges xsi:type="org.polarsys.capella.core.data.fa:FunctionalExchange"
+              id="b0e35a91-b47b-4582-a713-9d3dd0bcee21" name="Projectile in system"
+              target="#294ba780-e876-4f15-9aaa-4885862fbd05" source="#b71c0dc2-69a6-4fb9-a2b2-2c11b1217176"/>
+          <ownedFunctionalExchanges xsi:type="org.polarsys.capella.core.data.fa:FunctionalExchange"
+              id="e4f65dcc-5584-46a9-8b81-8ff044ed39b2" name="Release command" target="#71347849-c684-4ae9-903c-af657a47390c"
+              source="#284ba837-4f95-46c0-96bf-c833f4637bd0"/>
+          <ownedFunctionalExchanges xsi:type="org.polarsys.capella.core.data.fa:FunctionalExchange"
+              id="da7dda7b-dd15-4f54-be28-d1e4ec5bbeec" name="Catapult disarmed" target="#43848876-a14c-4aab-a4dc-c4fe4006faf9"
+              source="#b235929a-a981-4d7f-8e14-8283fe23cb64"/>
+          <ownedFunctionalExchanges xsi:type="org.polarsys.capella.core.data.fa:FunctionalExchange"
+              id="a3acecd3-6fe6-426b-a735-cf8e19d5ea9c" name="Energy transfer complete"
+              target="#25082f30-b6ab-4075-9131-c47ab569a836" source="#1614aea0-52a2-48a5-8955-cd00d1da4ed8"/>
+          <ownedFunctionalExchanges xsi:type="org.polarsys.capella.core.data.fa:FunctionalExchange"
+              id="069cf46d-6a35-4ad3-b345-d9826ae35f36" name="Energy transferred"
+              target="#dc82c8de-3a2a-432e-8bcd-40f0f7810bd6" source="#f9501b39-cf4c-4372-b5bf-4615397f9e66"/>
         </ownedSystemFunctions>
       </ownedFunctionPkg>
       <ownedAbstractCapabilityPkg xsi:type="org.polarsys.capella.core.data.ctx:CapabilityPkg"
-          id="bbb3a925-e397-4eef-baee-318f08c2df1f" name="Capabilities"/>
+          id="bbb3a925-e397-4eef-baee-318f08c2df1f" name="Capabilities">
+        <ownedCapabilities xsi:type="org.polarsys.capella.core.data.ctx:Capability"
+            id="cf253f84-77f2-4a9f-a52b-08d78f111455" name=" Entertain child">
+          <ownedCapabilityInvolvements xsi:type="org.polarsys.capella.core.data.ctx:CapabilityInvolvement"
+              id="5ffcfab8-df72-4ca1-b252-c596f5bec60c" involved="#cf1db0ab-bc6b-4efa-84d2-5e7e4c559448"/>
+        </ownedCapabilities>
+        <ownedCapabilities xsi:type="org.polarsys.capella.core.data.ctx:Capability"
+            id="070a86d4-e2ed-487d-8c0d-be31d56743a2" name="Provide safety">
+          <ownedCapabilityInvolvements xsi:type="org.polarsys.capella.core.data.ctx:CapabilityInvolvement"
+              id="98de76c7-dc71-40a4-afb4-e01ed183bb6d" involved="#cf1db0ab-bc6b-4efa-84d2-5e7e4c559448"/>
+        </ownedCapabilities>
+        <ownedCapabilities xsi:type="org.polarsys.capella.core.data.ctx:Capability"
+            id="8b9f7742-526b-4746-a798-9a77f85beb95" name="Engage parent">
+          <ownedCapabilityInvolvements xsi:type="org.polarsys.capella.core.data.ctx:CapabilityInvolvement"
+              id="d718d21b-f3bf-45dc-9022-a2f5d128126b" involved="#cf1db0ab-bc6b-4efa-84d2-5e7e4c559448"/>
+        </ownedCapabilities>
+      </ownedAbstractCapabilityPkg>
       <ownedInterfacePkg xsi:type="org.polarsys.capella.core.data.cs:InterfacePkg"
           id="8371953d-55c5-4e15-8b8a-9d0720c28d0c" name="Interfaces"/>
       <ownedDataPkg xsi:type="org.polarsys.capella.core.data.information:DataPkg"
@@ -553,19 +760,163 @@
       </ownedDataPkg>
       <ownedSystemComponentPkg xsi:type="org.polarsys.capella.core.data.ctx:SystemComponentPkg"
           id="9a9fbd8c-e0ed-4b0e-ad57-90d632c542ca" name="Structure">
+        <ownedTraces xsi:type="org.polarsys.capella.core.data.capellacommon:TransfoLink"
+            id="20ff4b48-a1e5-4fbe-b931-5f6e7cc8edeb" targetElement="#b234c2ec-3c60-4e49-b6a0-897a897456ed"
+            sourceElement="#a9a31b62-123d-4439-bab8-ec33cc5117d3"/>
+        <ownedTraces xsi:type="org.polarsys.capella.core.data.capellacommon:TransfoLink"
+            id="b95f4217-020f-4c54-9293-b4008b3f6c42" targetElement="#d2c7fcd7-e954-4255-9de3-0482dbe66209"
+            sourceElement="#8e69b637-4641-4c75-89cc-58463c2bcefb"/>
+        <ownedTraces xsi:type="org.polarsys.capella.core.data.capellacommon:TransfoLink"
+            id="c8ad0e4a-b9d9-472c-b50e-8a6eb187d072" targetElement="#73066d3b-dd75-4835-b786-c3bacdeed555"
+            sourceElement="#d469c0fb-e7cc-4d97-913a-e8c7d92f0c0a"/>
+        <ownedTraces xsi:type="org.polarsys.capella.core.data.capellacommon:TransfoLink"
+            id="f6f07d6e-c2f2-45d6-9af6-f281cb4139e9" targetElement="#833c474d-9e09-4d00-9e9b-ba9ddb84cc2d"
+            sourceElement="#f69c1ba4-9955-427d-9d99-fd840cdccd03"/>
         <ownedParts xsi:type="org.polarsys.capella.core.data.cs:Part" id="26800a30-b89c-43d2-b935-13afc83aba93"
             name="System" abstractType="#cf1db0ab-bc6b-4efa-84d2-5e7e4c559448"/>
+        <ownedParts xsi:type="org.polarsys.capella.core.data.cs:Part" id="a9a31b62-123d-4439-bab8-ec33cc5117d3"
+            name="Parent" abstractType="#4a958a12-ef65-41d7-950c-e9dea471510d"/>
+        <ownedParts xsi:type="org.polarsys.capella.core.data.cs:Part" id="8e69b637-4641-4c75-89cc-58463c2bcefb"
+            name="Child" abstractType="#833edf87-a87f-487c-84ae-622ff2570d16"/>
+        <ownedParts xsi:type="org.polarsys.capella.core.data.cs:Part" id="f69c1ba4-9955-427d-9d99-fd840cdccd03"
+            name="Toy Train" abstractType="#f2109daa-1e51-4b54-a930-165f86e50b59"/>
+        <ownedParts xsi:type="org.polarsys.capella.core.data.cs:Part" id="d469c0fb-e7cc-4d97-913a-e8c7d92f0c0a"
+            name="Toy" abstractType="#7c7e722c-3417-4b98-a45b-422e688eb49f"/>
+        <ownedParts xsi:type="org.polarsys.capella.core.data.cs:Part" id="6fce96d5-41e3-4532-9266-98830ca66bea"
+            name="Projectile" abstractType="#852d5690-aa0f-4434-8e1f-629b97b41b52"/>
         <ownedSystemComponents xsi:type="org.polarsys.capella.core.data.ctx:SystemComponent"
             id="cf1db0ab-bc6b-4efa-84d2-5e7e4c559448" name="System">
+          <ownedFunctionalAllocation xsi:type="org.polarsys.capella.core.data.fa:ComponentFunctionalAllocation"
+              id="9c9aa7ef-4d6c-402a-82a6-e2a860d7411c" targetElement="#69813218-628e-4ec0-aa27-df902ed946d9"
+              sourceElement="#cf1db0ab-bc6b-4efa-84d2-5e7e4c559448"/>
+          <ownedFunctionalAllocation xsi:type="org.polarsys.capella.core.data.fa:ComponentFunctionalAllocation"
+              id="48193ceb-323a-49f4-837f-cd4ae5e7bbc8" targetElement="#3eb18ea4-98fa-41a4-b18b-61ad9efc01ee"
+              sourceElement="#cf1db0ab-bc6b-4efa-84d2-5e7e4c559448"/>
+          <ownedFunctionalAllocation xsi:type="org.polarsys.capella.core.data.fa:ComponentFunctionalAllocation"
+              id="bfa3f208-7a55-4fcd-a2c6-464530ca23e2" targetElement="#e543debd-e896-4930-9249-13760fa3764c"
+              sourceElement="#cf1db0ab-bc6b-4efa-84d2-5e7e4c559448"/>
+          <ownedFunctionalAllocation xsi:type="org.polarsys.capella.core.data.fa:ComponentFunctionalAllocation"
+              id="5564cea5-f5ee-4d37-a01e-89d6dd7fea54" targetElement="#73da7d88-c255-4e57-bf73-e830c0c90dce"
+              sourceElement="#cf1db0ab-bc6b-4efa-84d2-5e7e4c559448"/>
+          <ownedFunctionalAllocation xsi:type="org.polarsys.capella.core.data.fa:ComponentFunctionalAllocation"
+              id="674410b3-6e84-4d74-b74c-cce146d33cc6" targetElement="#2243f793-8d01-4e84-8b58-244d23f40096"
+              sourceElement="#cf1db0ab-bc6b-4efa-84d2-5e7e4c559448"/>
+          <ownedFunctionalAllocation xsi:type="org.polarsys.capella.core.data.fa:ComponentFunctionalAllocation"
+              id="c9be32cc-0265-4af3-801b-9ccfe8b14d23" targetElement="#ef2ac7e2-6682-44b1-95b2-d0e15990f106"
+              sourceElement="#cf1db0ab-bc6b-4efa-84d2-5e7e4c559448"/>
+          <ownedFunctionalAllocation xsi:type="org.polarsys.capella.core.data.fa:ComponentFunctionalAllocation"
+              id="ea8463ed-457a-43c7-a44c-28e2fc5890da" targetElement="#a7b94e76-ddf2-444e-9473-96a742732dd8"
+              sourceElement="#cf1db0ab-bc6b-4efa-84d2-5e7e4c559448"/>
+          <ownedFunctionalAllocation xsi:type="org.polarsys.capella.core.data.fa:ComponentFunctionalAllocation"
+              id="63d0e936-097c-4914-9c93-d845bb468a3d" targetElement="#ea857f88-84a5-46f5-93a5-1ba34fd05f99"
+              sourceElement="#cf1db0ab-bc6b-4efa-84d2-5e7e4c559448"/>
           <ownedStateMachines xsi:type="org.polarsys.capella.core.data.capellacommon:StateMachine"
               id="6ea1105d-7a27-4ab1-a428-a5c17d3a9eec" name="System State Machine">
             <ownedRegions xsi:type="org.polarsys.capella.core.data.capellacommon:Region"
                 id="aa308688-61a2-4aa9-9e46-79b96a8f7dd5" name="Default Region"/>
           </ownedStateMachines>
         </ownedSystemComponents>
+        <ownedSystemComponents xsi:type="org.polarsys.capella.core.data.ctx:SystemComponent"
+            id="4a958a12-ef65-41d7-950c-e9dea471510d" name="Parent" actor="true">
+          <ownedTraces xsi:type="org.polarsys.capella.core.data.capellacommon:TransfoLink"
+              id="2beba101-28f0-46ab-99a7-34b7cf79f884" targetElement="#3fcf7614-44df-4e19-969b-2cc31250caf6"
+              sourceElement="#080ec470-c2c0-4c2a-8f76-a4f0b37fff72"/>
+          <ownedTraces xsi:type="org.polarsys.capella.core.data.capellacommon:TransfoLink"
+              id="28431379-827f-41e0-a0da-db0a99cffa40" targetElement="#fa44c0c8-a247-4b8f-9696-6fbaab237b9e"
+              sourceElement="#7a2b9885-5c06-4c85-a983-b8d84aca36e4"/>
+          <ownedFunctionalAllocation xsi:type="org.polarsys.capella.core.data.fa:ComponentFunctionalAllocation"
+              id="080ec470-c2c0-4c2a-8f76-a4f0b37fff72" targetElement="#54e3943d-323f-40f3-a5f0-d7eaeb2e3575"
+              sourceElement="#4a958a12-ef65-41d7-950c-e9dea471510d"/>
+          <ownedFunctionalAllocation xsi:type="org.polarsys.capella.core.data.fa:ComponentFunctionalAllocation"
+              id="7a2b9885-5c06-4c85-a983-b8d84aca36e4" targetElement="#cf8f37fb-8806-467c-b005-cb17439ba6bc"
+              sourceElement="#4a958a12-ef65-41d7-950c-e9dea471510d"/>
+          <ownedFunctionalAllocation xsi:type="org.polarsys.capella.core.data.fa:ComponentFunctionalAllocation"
+              id="1b30c8e8-c320-48e5-8ad3-e6bfc8a2d6e5" targetElement="#74dc6c36-926b-4037-bddb-733601b1cde1"
+              sourceElement="#4a958a12-ef65-41d7-950c-e9dea471510d"/>
+          <ownedFunctionalAllocation xsi:type="org.polarsys.capella.core.data.fa:ComponentFunctionalAllocation"
+              id="1d1fd4f1-f7ad-4a3b-b459-e0323d75dc2e" targetElement="#0b4f1113-9dbd-4d29-a689-c4d828f56f67"
+              sourceElement="#4a958a12-ef65-41d7-950c-e9dea471510d"/>
+          <ownedComponentRealizations xsi:type="org.polarsys.capella.core.data.cs:ComponentRealization"
+              id="f37b1a61-925f-4ec6-a72b-27bc8067fafb" targetElement="#d632a259-2e21-4c17-9e4a-0d69a87857ac"
+              sourceElement="#4a958a12-ef65-41d7-950c-e9dea471510d"/>
+        </ownedSystemComponents>
+        <ownedSystemComponents xsi:type="org.polarsys.capella.core.data.ctx:SystemComponent"
+            id="833edf87-a87f-487c-84ae-622ff2570d16" name="Child" actor="true">
+          <ownedTraces xsi:type="org.polarsys.capella.core.data.capellacommon:TransfoLink"
+              id="3ae4091a-6589-4407-8998-a746cef9a780" targetElement="#309c0933-16a5-4a47-bfaa-676b94f8388d"
+              sourceElement="#1329dcc1-c9b5-463c-8f7b-3598b718fb7e"/>
+          <ownedFunctionalAllocation xsi:type="org.polarsys.capella.core.data.fa:ComponentFunctionalAllocation"
+              id="1329dcc1-c9b5-463c-8f7b-3598b718fb7e" targetElement="#609be4e0-8b8c-4449-af57-1d38df0c9b12"
+              sourceElement="#833edf87-a87f-487c-84ae-622ff2570d16"/>
+          <ownedFunctionalAllocation xsi:type="org.polarsys.capella.core.data.fa:ComponentFunctionalAllocation"
+              id="bdc74929-b14b-4781-b174-da681020c1a4" targetElement="#71a27166-b3c7-45d4-a6a0-756d576e4dc1"
+              sourceElement="#833edf87-a87f-487c-84ae-622ff2570d16"/>
+          <ownedFunctionalAllocation xsi:type="org.polarsys.capella.core.data.fa:ComponentFunctionalAllocation"
+              id="ec9d9851-69b8-4279-bd73-0f8714ec63a9" targetElement="#ec3801f5-2708-4a65-b592-0e14568259bc"
+              sourceElement="#833edf87-a87f-487c-84ae-622ff2570d16"/>
+          <ownedFunctionalAllocation xsi:type="org.polarsys.capella.core.data.fa:ComponentFunctionalAllocation"
+              id="07190b5c-19bd-4f83-9aa1-9a635109c7e5" targetElement="#2a7070b7-1dcb-450d-950a-1522adf34745"
+              sourceElement="#833edf87-a87f-487c-84ae-622ff2570d16"/>
+          <ownedFunctionalAllocation xsi:type="org.polarsys.capella.core.data.fa:ComponentFunctionalAllocation"
+              id="8badf502-4cac-4d73-9204-086eaf6c1b22" targetElement="#14629fee-609d-43a1-84b8-f985cb4c499d"
+              sourceElement="#833edf87-a87f-487c-84ae-622ff2570d16"/>
+          <ownedComponentRealizations xsi:type="org.polarsys.capella.core.data.cs:ComponentRealization"
+              id="6ac2b18b-1d04-45cc-8002-01efeb0b9cf7" targetElement="#84f35d66-90d6-4ea6-a463-4ef45bba6919"
+              sourceElement="#833edf87-a87f-487c-84ae-622ff2570d16"/>
+        </ownedSystemComponents>
+        <ownedSystemComponents xsi:type="org.polarsys.capella.core.data.ctx:SystemComponent"
+            id="f2109daa-1e51-4b54-a930-165f86e50b59" name="Toy Train" actor="true">
+          <ownedGeneralizations xsi:type="org.polarsys.capella.core.data.capellacore:Generalization"
+              id="84dd7c68-7c3c-4bfe-bff7-d4d74b7a7454" super="#7c7e722c-3417-4b98-a45b-422e688eb49f"
+              sub="#f2109daa-1e51-4b54-a930-165f86e50b59"/>
+          <ownedComponentRealizations xsi:type="org.polarsys.capella.core.data.cs:ComponentRealization"
+              id="afbb06ea-8c84-484e-afe5-9592b804d818" targetElement="#7f15baaf-d975-41bf-9864-c2ac3a69ea76"
+              sourceElement="#f2109daa-1e51-4b54-a930-165f86e50b59"/>
+        </ownedSystemComponents>
+        <ownedSystemComponents xsi:type="org.polarsys.capella.core.data.ctx:SystemComponent"
+            id="7c7e722c-3417-4b98-a45b-422e688eb49f" name="Toy" actor="true">
+          <ownedComponentRealizations xsi:type="org.polarsys.capella.core.data.cs:ComponentRealization"
+              id="a48664dc-06d7-49b1-aa4b-f24035e18857" targetElement="#f7ef0f5c-7f44-4403-98d4-699a7bf71a6f"
+              sourceElement="#7c7e722c-3417-4b98-a45b-422e688eb49f"/>
+        </ownedSystemComponents>
+        <ownedSystemComponents xsi:type="org.polarsys.capella.core.data.ctx:SystemComponent"
+            id="852d5690-aa0f-4434-8e1f-629b97b41b52" name="Projectile" actor="true">
+          <ownedFunctionalAllocation xsi:type="org.polarsys.capella.core.data.fa:ComponentFunctionalAllocation"
+              id="e0490d14-e19d-4e00-88ea-27dad90c13e7" targetElement="#b47c8913-7749-4d8e-8742-7fff0ce2b55c"
+              sourceElement="#852d5690-aa0f-4434-8e1f-629b97b41b52"/>
+          <ownedFunctionalAllocation xsi:type="org.polarsys.capella.core.data.fa:ComponentFunctionalAllocation"
+              id="d51ea26a-5377-4c04-98f5-e3c9a1e05699" targetElement="#2c89572c-29ff-4be2-b0d9-51eb054135e0"
+              sourceElement="#852d5690-aa0f-4434-8e1f-629b97b41b52"/>
+          <ownedFunctionalAllocation xsi:type="org.polarsys.capella.core.data.fa:ComponentFunctionalAllocation"
+              id="6550df35-c130-4c68-9693-d874c25b4cb4" targetElement="#c01472a5-13b3-4292-a3d0-1850bd1c17e1"
+              sourceElement="#852d5690-aa0f-4434-8e1f-629b97b41b52"/>
+          <ownedFunctionalAllocation xsi:type="org.polarsys.capella.core.data.fa:ComponentFunctionalAllocation"
+              id="dfbefe3b-d30c-449d-ae74-7a4274643fb0" targetElement="#9f9246b4-8767-42af-9503-57defb71938c"
+              sourceElement="#852d5690-aa0f-4434-8e1f-629b97b41b52"/>
+          <ownedGeneralizations xsi:type="org.polarsys.capella.core.data.capellacore:Generalization"
+              id="75219e2e-e893-457f-82d4-7c8b2c6e575e" super="#7c7e722c-3417-4b98-a45b-422e688eb49f"
+              sub="#852d5690-aa0f-4434-8e1f-629b97b41b52"/>
+        </ownedSystemComponents>
       </ownedSystemComponentPkg>
       <ownedMissionPkg xsi:type="org.polarsys.capella.core.data.ctx:MissionPkg" id="7d62b270-d0be-4913-b313-140b926047d2"
-          name="Missions"/>
+          name="Missions">
+        <ownedTraces xsi:type="org.polarsys.capella.core.data.capellacommon:TransfoLink"
+            id="503fad87-50a6-4a71-bc3f-f0617723c86c" targetElement="#888cabff-4ca0-4407-a196-642bc3438efb"
+            sourceElement="#da7ae813-e6ae-4b32-9cbb-93c8da9fa746"/>
+        <ownedMissions xsi:type="org.polarsys.capella.core.data.ctx:Mission" id="da7ae813-e6ae-4b32-9cbb-93c8da9fa746"
+            name="Entertain Child and Parent">
+          <ownedMissionInvolvements xsi:type="org.polarsys.capella.core.data.ctx:MissionInvolvement"
+              id="5b9bf005-5f28-4893-8dfd-5a5f7d4828d9" involved="#833edf87-a87f-487c-84ae-622ff2570d16"/>
+          <ownedMissionInvolvements xsi:type="org.polarsys.capella.core.data.ctx:MissionInvolvement"
+              id="cdf320da-4626-4e5b-af8c-c25c0918cfda" involved="#4a958a12-ef65-41d7-950c-e9dea471510d"/>
+          <ownedCapabilityExploitations xsi:type="org.polarsys.capella.core.data.ctx:CapabilityExploitation"
+              id="830bd82f-5c0e-46b9-962e-0fb5e2edb84c" capability="#cf253f84-77f2-4a9f-a52b-08d78f111455"/>
+          <ownedCapabilityExploitations xsi:type="org.polarsys.capella.core.data.ctx:CapabilityExploitation"
+              id="4be3cf31-762f-498a-a369-bcfe11990977" capability="#070a86d4-e2ed-487d-8c0d-be31d56743a2"/>
+          <ownedCapabilityExploitations xsi:type="org.polarsys.capella.core.data.ctx:CapabilityExploitation"
+              id="c7ee29cd-5990-417e-a55c-7d67d7a3a39c" capability="#8b9f7742-526b-4746-a798-9a77f85beb95"/>
+        </ownedMissions>
+      </ownedMissionPkg>
       <ownedOperationalAnalysisRealizations xsi:type="org.polarsys.capella.core.data.ctx:OperationalAnalysisRealization"
           id="351254e4-d348-4725-b413-538bec2e55ce" targetElement="#54e77d4c-8471-4d71-bdb5-20405987ca0c"
           sourceElement="#16849fac-12e6-46b4-9525-8f54494bad44"/>
