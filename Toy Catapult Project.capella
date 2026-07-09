@@ -399,6 +399,81 @@
             <ownedFunctionalChainInvolvements xsi:type="org.polarsys.capella.core.data.fa:FunctionalChainInvolvementFunction"
                 id="094679f6-4edd-4cdb-b8ba-3c270b776acb" involved="#2c89572c-29ff-4be2-b0d9-51eb054135e0"/>
           </ownedFunctionalChains>
+          <ownedFunctionalChains xsi:type="org.polarsys.capella.core.data.fa:FunctionalChain"
+              id="0b1a6586-b2e2-44c9-a9cf-86d84b5d6f4f" name="Train Shot Functional Chain">
+            <ownedFunctionalChainInvolvements xsi:type="org.polarsys.capella.core.data.fa:FunctionalChainInvolvementLink"
+                id="c38c8e34-a181-4593-8ab0-e340ab05e0f3" involved="#069cf46d-6a35-4ad3-b345-d9826ae35f36"
+                source="#d895ffa1-9e86-4bd6-af9c-e39e9d884fb9" target="#0623d178-39eb-429c-8ba0-ef3733939b4d"/>
+            <ownedFunctionalChainInvolvements xsi:type="org.polarsys.capella.core.data.fa:FunctionalChainInvolvementFunction"
+                id="0623d178-39eb-429c-8ba0-ef3733939b4d" involved="#2c89572c-29ff-4be2-b0d9-51eb054135e0"/>
+            <ownedFunctionalChainInvolvements xsi:type="org.polarsys.capella.core.data.fa:FunctionalChainInvolvementFunction"
+                id="d895ffa1-9e86-4bd6-af9c-e39e9d884fb9" involved="#ef2ac7e2-6682-44b1-95b2-d0e15990f106"/>
+            <ownedFunctionalChainInvolvements xsi:type="org.polarsys.capella.core.data.fa:FunctionalChainInvolvementLink"
+                id="e0a94b04-5a6d-4a32-8884-c79704eb2ac5" involved="#a3acecd3-6fe6-426b-a735-cf8e19d5ea9c"
+                source="#c4c8913c-e37f-4817-987c-5392607d3668" target="#d895ffa1-9e86-4bd6-af9c-e39e9d884fb9"/>
+            <ownedFunctionalChainInvolvements xsi:type="org.polarsys.capella.core.data.fa:FunctionalChainInvolvementFunction"
+                id="c4c8913c-e37f-4817-987c-5392607d3668" involved="#2243f793-8d01-4e84-8b58-244d23f40096"/>
+            <ownedFunctionalChainInvolvements xsi:type="org.polarsys.capella.core.data.fa:FunctionalChainInvolvementLink"
+                id="7b4777e3-2384-442a-9669-92d90ad79608" involved="#1645fc4b-5f6a-4053-9b96-be1060d5680d"
+                source="#1ade125e-1992-42b3-9ba9-359a18e87df5" target="#c4c8913c-e37f-4817-987c-5392607d3668"/>
+            <ownedFunctionalChainInvolvements xsi:type="org.polarsys.capella.core.data.fa:FunctionalChainInvolvementFunction"
+                id="1ade125e-1992-42b3-9ba9-359a18e87df5" involved="#ea857f88-84a5-46f5-93a5-1ba34fd05f99"/>
+            <ownedFunctionalChainInvolvements xsi:type="org.polarsys.capella.core.data.fa:FunctionalChainInvolvementLink"
+                id="58eedf7f-fb50-4e39-99b0-79150537e4b8" involved="#5511f928-2191-4a31-a474-f9bd31989519"
+                source="#18767157-00f0-46b5-9e84-821c34319240" target="#1ade125e-1992-42b3-9ba9-359a18e87df5"/>
+            <ownedFunctionalChainInvolvements xsi:type="org.polarsys.capella.core.data.fa:FunctionalChainInvolvementFunction"
+                id="18767157-00f0-46b5-9e84-821c34319240" involved="#9f9246b4-8767-42af-9503-57defb71938c"/>
+            <ownedFunctionalChainInvolvements xsi:type="org.polarsys.capella.core.data.fa:FunctionalChainInvolvementLink"
+                id="d84d19a8-9bbf-4440-937a-4115bad010ca" involved="#f958547f-bd0f-4a25-adcf-aff0dedbbb6a"
+                source="#d37bd91c-09af-402b-820f-f353ea69ce3b" target="#18767157-00f0-46b5-9e84-821c34319240"/>
+            <ownedFunctionalChainInvolvements xsi:type="org.polarsys.capella.core.data.fa:FunctionalChainInvolvementFunction"
+                id="d37bd91c-09af-402b-820f-f353ea69ce3b" involved="#c01472a5-13b3-4292-a3d0-1850bd1c17e1"/>
+            <ownedFunctionalChainInvolvements xsi:type="org.polarsys.capella.core.data.fa:FunctionalChainInvolvementLink"
+                id="ec3a3603-9c6f-4c1b-8c4f-533a5a4fd97a" involved="#b1690187-f85e-4c97-a073-a90e55d6e6ba"
+                source="#28812ec9-6af3-4bbf-8748-31f7dbf15d0b" target="#d37bd91c-09af-402b-820f-f353ea69ce3b"/>
+            <ownedFunctionalChainInvolvements xsi:type="org.polarsys.capella.core.data.fa:FunctionalChainInvolvementFunction"
+                id="28812ec9-6af3-4bbf-8748-31f7dbf15d0b" involved="#0b4f1113-9dbd-4d29-a689-c4d828f56f67"/>
+            <ownedFunctionalChainInvolvements xsi:type="org.polarsys.capella.core.data.fa:FunctionalChainInvolvementLink"
+                id="58ab5006-d02d-48f8-85a7-bcfcb4f313a0" involved="#a0754a14-5cbd-40de-a24e-4df528e52109"
+                source="#413c2e76-e98f-4e5e-b720-dbd715789aa3" target="#28812ec9-6af3-4bbf-8748-31f7dbf15d0b"/>
+            <ownedFunctionalChainInvolvements xsi:type="org.polarsys.capella.core.data.fa:FunctionalChainInvolvementFunction"
+                id="413c2e76-e98f-4e5e-b720-dbd715789aa3" involved="#74dc6c36-926b-4037-bddb-733601b1cde1"/>
+            <ownedFunctionalChainInvolvements xsi:type="org.polarsys.capella.core.data.fa:FunctionalChainInvolvementLink"
+                id="1f81692d-016b-42d5-bc06-050d80fd2a04" involved="#36a49e59-6a5b-44da-b2e8-10e677dc2853"
+                source="#0ce4681a-af12-4680-8820-988e496f41ed" target="#413c2e76-e98f-4e5e-b720-dbd715789aa3"/>
+            <ownedFunctionalChainInvolvements xsi:type="org.polarsys.capella.core.data.fa:FunctionalChainInvolvementFunction"
+                id="0ce4681a-af12-4680-8820-988e496f41ed" involved="#2a7070b7-1dcb-450d-950a-1522adf34745"/>
+            <ownedFunctionalChainInvolvements xsi:type="org.polarsys.capella.core.data.fa:FunctionalChainInvolvementLink"
+                id="866c946c-3384-4588-a285-ee601bc17f76" involved="#5f749f2e-689e-4b56-b96f-bc395e18d812"
+                source="#d6abba35-eed1-47da-a986-cd3019cfde5d" target="#0ce4681a-af12-4680-8820-988e496f41ed"/>
+            <ownedFunctionalChainInvolvements xsi:type="org.polarsys.capella.core.data.fa:FunctionalChainInvolvementFunction"
+                id="d6abba35-eed1-47da-a986-cd3019cfde5d" involved="#ec3801f5-2708-4a65-b592-0e14568259bc"/>
+            <ownedFunctionalChainInvolvements xsi:type="org.polarsys.capella.core.data.fa:FunctionalChainInvolvementLink"
+                id="a3cb5f74-c50e-4e66-87b8-7dc514c11a61" involved="#553816ba-06dd-4db3-a9c9-4eedc55f7eab"
+                source="#00ec358d-3071-410c-a84a-8d124fc2b5c9" target="#d6abba35-eed1-47da-a986-cd3019cfde5d"/>
+            <ownedFunctionalChainInvolvements xsi:type="org.polarsys.capella.core.data.fa:FunctionalChainInvolvementFunction"
+                id="00ec358d-3071-410c-a84a-8d124fc2b5c9" involved="#e543debd-e896-4930-9249-13760fa3764c"/>
+            <ownedFunctionalChainInvolvements xsi:type="org.polarsys.capella.core.data.fa:FunctionalChainInvolvementLink"
+                id="2c6f663a-8728-4d2c-aa3d-d896163320a4" involved="#cb72de3d-aa25-4d2e-a067-6853ec402e0e"
+                source="#aab76e28-dee3-4776-ad5f-908861a5cd88" target="#00ec358d-3071-410c-a84a-8d124fc2b5c9"/>
+            <ownedFunctionalChainInvolvements xsi:type="org.polarsys.capella.core.data.fa:FunctionalChainInvolvementFunction"
+                id="aab76e28-dee3-4776-ad5f-908861a5cd88" involved="#3eb18ea4-98fa-41a4-b18b-61ad9efc01ee"/>
+            <ownedFunctionalChainInvolvements xsi:type="org.polarsys.capella.core.data.fa:FunctionalChainInvolvementLink"
+                id="c2fefcd3-76dd-4c70-92fb-3855312da701" involved="#9a392181-6c2c-4f0b-8328-ebcb4c92ae6e"
+                source="#ef3b44e4-addc-4b96-8990-9c4cece3a5ee" target="#aab76e28-dee3-4776-ad5f-908861a5cd88"/>
+            <ownedFunctionalChainInvolvements xsi:type="org.polarsys.capella.core.data.fa:FunctionalChainInvolvementFunction"
+                id="ef3b44e4-addc-4b96-8990-9c4cece3a5ee" involved="#69813218-628e-4ec0-aa27-df902ed946d9"/>
+            <ownedFunctionalChainInvolvements xsi:type="org.polarsys.capella.core.data.fa:FunctionalChainInvolvementLink"
+                id="a4921aed-e726-4399-8226-c461cbba8c15" involved="#94997b06-f157-403d-a6d5-3d99e4211543"
+                source="#d1f00bcb-53ff-417d-9d14-bf48ab354072" target="#ef3b44e4-addc-4b96-8990-9c4cece3a5ee"/>
+            <ownedFunctionalChainInvolvements xsi:type="org.polarsys.capella.core.data.fa:FunctionalChainInvolvementFunction"
+                id="d1f00bcb-53ff-417d-9d14-bf48ab354072" involved="#71a27166-b3c7-45d4-a6a0-756d576e4dc1"/>
+            <ownedFunctionalChainInvolvements xsi:type="org.polarsys.capella.core.data.fa:FunctionalChainInvolvementLink"
+                id="4aebd33c-7c09-48da-8704-2f3a715313e1" involved="#45ff54ce-c5e9-4400-acdf-bc2d1ae7d2b1"
+                source="#8fc7a139-2afc-4b33-af5f-368b0332c299" target="#d1f00bcb-53ff-417d-9d14-bf48ab354072"/>
+            <ownedFunctionalChainInvolvements xsi:type="org.polarsys.capella.core.data.fa:FunctionalChainInvolvementFunction"
+                id="8fc7a139-2afc-4b33-af5f-368b0332c299" involved="#609be4e0-8b8c-4449-af57-1d38df0c9b12"/>
+          </ownedFunctionalChains>
           <ownedFunctions xsi:type="org.polarsys.capella.core.data.ctx:SystemFunction"
               id="609be4e0-8b8c-4449-af57-1d38df0c9b12" name="Retrieve toy from storage">
             <outputs xsi:type="org.polarsys.capella.core.data.fa:FunctionOutputPort"
