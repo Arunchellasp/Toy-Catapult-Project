@@ -1880,7 +1880,7 @@
         <ownedLogicalFunctions xsi:type="org.polarsys.capella.core.data.la:LogicalFunction"
             id="790ce887-00b3-4cad-8a2b-8a4b87a55ea8" name="Root Logical Function">
           <ownedFunctionalChains xsi:type="org.polarsys.capella.core.data.fa:FunctionalChain"
-              id="ad2ade84-546e-4272-a3c6-bbf48353a5d3" name="Single Shot Functional Chain.">
+              id="ad2ade84-546e-4272-a3c6-bbf48353a5d3" name="Single Shot Functional Chain">
             <ownedFunctionalChainInvolvements xsi:type="org.polarsys.capella.core.data.fa:FunctionalChainInvolvementLink"
                 id="6db9aada-1fe7-4fa4-b7fa-9eb8645a6544" involved="#d30845ae-8061-44f8-8393-68b187f1481e"
                 source="#3a8f752a-dcb8-4e3f-913b-e864bf03c361" target="#9ccfa432-fbab-450f-9e34-6c413e71e06f"/>
